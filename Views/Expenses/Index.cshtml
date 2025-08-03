@@ -1,0 +1,71 @@
+﻿@model List<BurgerRestaurantSystem.Models.Expenses>
+
+
+
+<div class="card" style="width:100%;">
+    <div class="card-body">
+        <h1 style="text-align:center"> المصروفات </h1>
+
+        <div class="card-description" style="margin-bottom: 20px;">
+            <a asp-controller="Expenses" asp-action="Edit" class="btn btn-primary">
+                إضافة مصروف
+            </a>
+
+        </div>
+
+        <table id="order-listing" class="table table-striped">
+            <thead>
+                <tr>
+                    <th style="font-size:25px; font-weight:600;">اسم المصروف</th>
+                    <th style="font-size:25px; font-weight:600;">القيمة</th>
+                    <th style="font-size:25px; font-weight:600;">التاريخ</th>
+                    <th style="font-size:25px; font-weight:600;">ملاحظات</th>
+                    <th style="font-size:25px; font-weight:600;">التحكم</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var expense in Model)
+                {
+                    <tr>
+                        <td style="font-size:16px; font-weight:600;">@expense.ExpenseName</td>
+                        <td style="font-size:16px; font-weight:600;">ج @expense.Amount</td>
+                        <td style="font-size:16px; font-weight:600;">
+                            @(expense.Date.ToString("yyyy/MM/dd"))
+
+                        </td>
+
+                        <td style="font-size:16px; font-weight:600;">@expense.Notes</td>
+                        <td>
+                            <a asp-controller="Expenses" asp-action="Edit" asp-route-id="@expense.ExpenseId" class="btn btn-gradient-info btn-fw" style="font-size:18px;">تعديل</a>
+
+                            <form asp-controller="Expenses" asp-action="DeleteItem" asp-route-id="@expense.ExpenseId" method="post" style="display:inline;" onsubmit="return confirm('هل أنت متأكد من حذف هذا المصروف؟');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-gradient-danger btn-fw" style="font-size:18px;">حذف</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+</div>
+</div>
+
+@section Scripts
+{
+    <!-- Plugin js for this page -->
+    <script src="~/AdminPanal/vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="~/AdminPanal/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="~/AdminPanal/js/off-canvas.js"></script>
+    <script src="~/AdminPanal/js/hoverable-collapse.js"></script>
+    <script src="~/AdminPanal/js/misc.js"></script>
+    <script src="~/AdminPanal/js/settings.js"></script>
+    <script src="~/AdminPanal/js/todolist.js"></script>
+    <script src="~/AdminPanal/js/jquery.cookie.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <script src="~/AdminPanal/js/data-table.js"></script>
+}

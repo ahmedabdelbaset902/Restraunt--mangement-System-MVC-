@@ -1,0 +1,54 @@
+﻿@model SaleModel
+
+
+
+
+
+
+
+<div class="card" style="width:100%">
+    <div class="card-body">
+        <h4 class="card-title"> مبيعات يومية</h4>
+        <p class="card-description">إضافة أو تعديل </p>
+
+        <form class="forms-sample" method="post" enctype="multipart/form-data"
+              asp-controller="DailySales" asp-action="Edit" role="form">
+
+            <div class="form-group">
+                <label asp-for="Date"></label>
+                <input asp-for="Date" class="form-control" type="date" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TotalAmount"></label>
+                <input asp-for="TotalAmount" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CashierName"></label>
+                <input asp-for="CashierName" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="NumberOfOrders"></label>
+                <input asp-for="NumberOfOrders" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Notes"></label>
+                <textarea asp-for="Notes" class="form-control"></textarea>
+            </div>
+
+
+            <button type="submit" class="btn btn-gradient-primary me-2">حفظ</button>
+            <a asp-action="Index" class="btn btn-light">إلغاء</a>
+
+        </form>
+    </div>
+</div>
+</div>
+</div>
+@section Scripts
+{
+    @* يمكنك إضافة سكربتات التحقق من الصحة هنا إذا لزم الأمر *@
+}

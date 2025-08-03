@@ -1,0 +1,56 @@
+﻿
+@model EmployeeModel
+
+<div class="card" style="width:100%">
+    <div class="card-body">
+        <h4 class="card-title">الموظفون</h4>
+        <p class="card-description">إضافة أو تعديل موظف</p>
+
+        <form class="forms-sample" method="post" enctype="multipart/form-data"
+              asp-controller="Employees" asp-action="Edit" role="form">
+
+            <div class="form-group">
+                <label>أسم الموظف</label>
+                <input type="text" class="form-control" required placeholder="أسم الموظف"
+                       asp-for="Name" maxlength="100" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="text" class="form-control" required placeholder="رقم الهاتف"
+                       asp-for="PhoneNumber" maxlength="15" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>الوظيفه</label>
+                <input type="text" class="form-control" placeholder="الوظيفه"
+                       asp-for="Title" maxlength="100" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>المرتب</label>
+                <input type="number" class="form-control" asp-for="Salary" min="1" placeholder="المرتب" />
+                <span asp-validation-for="Salary" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>التاريخ</label>
+                <input type="date" class="form-control" asp-for="Date" placeholder="التاريخ" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-gradient-primary me-2">حفظ</button>
+            <a asp-action="Staff" class="btn btn-light">إلغاء</a>
+
+        </form>
+    </div>
+</div>
+</div>
+</div>
+@section Scripts
+{
+    @* يمكنك إضافة سكربتات التحقق من الصحة هنا إذا لزم الأمر *@
+}

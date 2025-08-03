@@ -1,0 +1,60 @@
+﻿@model IEnumerable<BurgerRestaurantSystem.Models.ProfitModel>
+@{
+    ViewData["Title"] = "تقارير الأرباح";
+}
+
+<div class="card" style="width:100%;">
+    <div class="card-body">
+        <h1 class="text-center">تقرير الربح</h1>
+
+        <div class="card-description text-center mb-3">
+            <a asp-controller="ProfitReports" asp-action="Index" asp-route-type="monthly" class="btn btn-outline-primary mx-2">شهري</a>
+            <a asp-controller="ProfitReports" asp-action="Index" asp-route-type="quarterly" class="btn btn-outline-primary mx-2">ربع سنوي</a>
+            <a asp-controller="ProfitReports" asp-action="Index" asp-route-type="yearly" class="btn btn-outline-primary mx-2">سنوي</a>
+            <button type="button" class="btn btn-secondary" onclick="printReport()">🖨️ طباعة التقرير</button>
+
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <table class="table table-bordered text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>الفترة</th>
+                        <th>المبيعات</th>
+                        <th>المصروفات</th>
+                        <th>المرتبات</th>
+                        <th>صافي الربح</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td>@p.PeriodName</td>
+                            <td>@string.Format("{0:N0}", p.TotalSales)</td>
+                            <td>@string.Format("{0:N0}", p.TotalExpenses)</td>
+                            <td>@string.Format("{0:N0}", p.TotalSalaries)</td>
+                            <td class="fw-bold @(p.NetProfit >= 0 ? "text-success" : "text-danger")">
+                                @string.Format("{0:N0}", p.NetProfit)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">لا توجد بيانات لعرضها.</div>
+        }
+    </div>
+</div>
+</div>
+</div>
+
+<script>
+    function printReport() {
+        window.print();
+    }
+</script>
+

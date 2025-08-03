@@ -1,0 +1,79 @@
+﻿@model List<BurgerRestaurantSystem.Models.EmployeeModel>
+
+
+<div class="card" style="width:100%;">
+    <div class="card-body">
+        <h1 style="text-align:center">  الموظفون   </h1>
+        <div class="card-description">
+            <a asp-controller="Employees" asp-action="Edit" class="btn btn-gradient-primary btn-fw"><h3>أضافه موظف  </h3></a>
+        </div>
+        <table id="order-listing" class="table table-striped">
+            <thead>
+                <tr>
+                    <th style="font-size:25px; font-weight:600;"> اسم الموظف </th>
+                    <th style="font-size:25px; font-weight:600;"> الوظيفه </th>
+
+                    <th style="font-size:25px; font-weight:600;"> رقم الهاتف </th>
+                    <th style="font-size:25px; font-weight:600;"> المرتب </th>
+                    <th style="font-size:25px; font-weight:600;"> التاريخ </th>
+                    <th style="font-size:25px; font-weight:600;"> التحكم في البيانات </th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach (var employee in Model)
+                {
+                    <tr>
+                        <td class="py-1" style="font-size:16px; font-weight:600;">  @employee.Name    </td>
+
+                        <td style="font-size:16px; font-weight:600;">   @employee.Title    </td>
+
+                        <td style="font-size:16px; font-weight:600;"> @employee.PhoneNumber </td>
+                        <td style="font-size:16px; font-weight:600;">ج @employee.Salary </td>
+                        <td style="font-size:16px; font-weight:600;">
+                            @(employee.Date.HasValue? employee.Date.Value.ToString("yyyy-MM-dd") : "")
+                        </td>
+
+
+                        <td>
+                            <a asp-controller="Employees" asp-action="Edit" asp-route-id="@employee.Id" class="btn btn-gradient-info btn-fw" style="font-size:20px;font-weight:bold,600;"> تعديل  </a>
+
+
+                            <form asp-controller="Employees" asp-action="DeleteItem" asp-route-id="@employee.Id" method="post" style="display:inline;" onsubmit="return confirm('هل انت متأكد في حذف هذاالموظف ؟');">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-gradient-danger btn-fw" style="font-size:20px;font-weight:bold,900;">حذف</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+
+
+            </tbody>
+        </table>
+    </div>
+</div>
+</div>
+</div>
+
+
+
+@section Scripts
+{
+
+    <!-- Plugin js for this page -->
+    <script src="~/AdminPanal/vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="~/AdminPanal/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="~/AdminPanal/js/off-canvas.js"></script>
+    <script src="~/AdminPanal/js/hoverable-collapse.js"></script>
+    <script src="~/AdminPanal/js/misc.js"></script>
+    <script src="~/AdminPanal/js/settings.js"></script>
+    <script src="~/AdminPanal/js/todolist.js"></script>
+    <script src="~/AdminPanal/js/jquery.cookie.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <script src="~/AdminPanal/js/data-table.js"></script>
+}
+

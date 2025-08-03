@@ -1,0 +1,55 @@
+﻿@model BurgerRestaurantSystem.Models.Expenses
+
+<div class="card" style="width:100%">
+    <div class="card-body">
+        <h2 class="card-title text-center">بيانات المصروف</h2>
+        <p class="card-description text-center">إضافة أو تعديل مصروف</p>
+
+        <form class="forms-sample"
+              method="post" enctype="multipart/form-data"
+              asp-controller="Expenses" asp-action="Edit"
+              role="form">
+
+            <!-- ID مخفي لتعديل البيانات -->
+            <input type="hidden" asp-for="ExpenseId" />
+
+            <!-- اسم المصروف -->
+            <div class="form-group mb-3">
+                <label asp-for="ExpenseName" class="form-label">اسم المصروف</label>
+                <input asp-for="ExpenseName" class="form-control" placeholder="مثلاً: إيجار، كهرباء..." maxlength="100" required />
+                <span asp-validation-for="ExpenseName" class="text-danger"></span>
+            </div>
+
+            <!-- المبلغ -->
+            <div class="form-group mb-3">
+                <label asp-for="Amount" class="form-label">المبلغ</label>
+                <input asp-for="Amount" class="form-control" type="number" placeholder="أدخل المبلغ" min="1" required />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+
+            <!-- التاريخ -->
+            <div class="form-group mb-3">
+                <label asp-for="Date" class="form-label">التاريخ</label>
+                <input asp-for="Date" class="form-control" type="date" required />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+
+            <!-- ملاحظات -->
+            <div class="form-group mb-3">
+                <label asp-for="Notes" class="form-label">ملاحظات</label>
+                <textarea asp-for="Notes" class="form-control" rows="3" placeholder="أي ملاحظات إضافية..."></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <!-- الأزرار -->
+            <div class="form-group d-flex justify-content-between">
+                <button type="submit" class="btn btn-gradient-primary">حفظ</button>
+                <a asp-action="Index" asp-controller="Expenses" class="btn btn-light">إلغاء</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</div>
+</div>

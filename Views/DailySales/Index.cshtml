@@ -1,0 +1,76 @@
+﻿@model IEnumerable<SaleModel>
+
+
+<div class="card" style="width:100%;">
+    <div class="card-body">
+        <h1 style="text-align:center"> سجل المبيعات اليومية </h1>
+
+        <div class="card-description" style="margin-bottom: 20px;">
+            <a asp-controller="DailySales" asp-action="Edit" class="btn btn-primary">
+                إضافة مبيعات
+            </a>
+
+        </div>
+
+        <table id="order-listing" class="table table-striped">
+           <thead>
+                <tr>
+                    <th style="font-size:25px; font-weight:600;">التاريخ</th>
+                    <th style="font-size:25px; font-weight:600;">المبلغ</th>
+                    <th style="font-size:25px; font-weight:600;">الكاشير</th>
+                    <th style="font-size:25px; font-weight:600;">عدد الطلبات</th>
+                    <th style="font-size:25px; font-weight:600;">ملاحظات</th>
+                </tr>
+
+           </thead>
+           <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="font-size:16px; font-weight:600;">
+                            @item.Date.ToString("yyyy-MM-dd")
+                        </td>
+
+                        <td style="font-size:16px; font-weight:600;">@($"{item.TotalAmount:N2} ج.م")</td>
+
+                        <td style="font-size:16px; font-weight:600;">@item.CashierName</td>
+                        <td style="font-size:16px; font-weight:600;">@item.NumberOfOrders</td>
+                        <td style="font-size:16px; font-weight:600;">@item.Notes</td>
+
+                        <td>
+                            <a asp-controller="DailySales" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-gradient-info btn-fw" style="font-size:20px; font-weight:600;">تعديل</a>
+
+                            <form asp-controller="DailySales" asp-action="DeleteItem" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('هل أنت متأكد من حذف هذا السجل؟');">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-gradient-danger btn-fw" style="font-size:20px; font-weight:900;">حذف</button>
+                            </form>
+                        </td>
+                    </tr>
+
+                }
+           </tbody>
+           
+        </table>
+    </div>
+</div>
+</div>
+</div>
+
+@section Scripts
+{
+    <!-- Plugin js for this page -->
+    <script src="~/AdminPanal/vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="~/AdminPanal/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="~/AdminPanal/js/off-canvas.js"></script>
+    <script src="~/AdminPanal/js/hoverable-collapse.js"></script>
+    <script src="~/AdminPanal/js/misc.js"></script>
+    <script src="~/AdminPanal/js/settings.js"></script>
+    <script src="~/AdminPanal/js/todolist.js"></script>
+    <script src="~/AdminPanal/js/jquery.cookie.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <script src="~/AdminPanal/js/data-table.js"></script>
+}
